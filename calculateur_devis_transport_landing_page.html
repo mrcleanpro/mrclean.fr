@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Devis transport – estimation instantanée</title>
+  <meta name="description" content="Obtenez une estimation de prix immédiate pour votre transport. Villefranche‑sur‑Saône et alentours." />
+  <style>
+    :root{
+      --bg:#0b0c10; --card:#14161a; --muted:#7a8599; --text:#eef2ff; --accent:#3a84ff; --accent-2:#5bd4b7;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#0b0c10,#0f1115 30%,#0b0c10);color:var(--text)}
+    .wrap{max-width:980px;margin:0 auto;padding:24px}
+    .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}}
+    h1{font-size:clamp(24px,4vw,40px);line-height:1.1;margin:8px 0 12px}
+    p.lead{color:var(--muted);font-size:clamp(14px,2vw,18px)}
+    .card{background:linear-gradient(180deg,#14161a,#121418);border:1px solid #1f2430;border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    label{display:block;margin:10px 0 6px;font-weight:600;color:#c9d3ea}
+    input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #232a36;background:#0f1218;color:var(--text);outline:none}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:680px){.row{grid-template-columns:1fr}}
+    .muted{color:var(--muted);font-size:13px}
+    .cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--accent),#6aa2ff);color:white;text-decoration:none;padding:12px 16px;border-radius:14px;font-weight:700;border:0;cursor:pointer}
+    .cta.secondary{background:#1a1f2b;border:1px solid #283143}
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+    .pill{display:inline-block;padding:6px 10px;border:1px solid #263149;border-radius:999px;font-size:12px;color:#b7c3de}
+    .price{font-size:clamp(24px,3.2vw,36px);font-weight:900}
+    .range{font-size:clamp(18px,2.6vw,24px);font-weight:800;color:var(--accent-2)}
+    .footer{opacity:.75;font-size:12px;margin-top:22px}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+    .kpis .card{padding:14px;text-align:center}
+    .kpis .val{font-size:20px;font-weight:800}
+    .tag{font-size:12px;color:#9fb2d6}
+    .disclaimer{font-size:12px;color:#98a6c7}
+    .flex{display:flex;gap:10px;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="pill">Villefranche‑sur‑Saône et alentours</span>
+        <h1>Devis transport en <span style="color:var(--accent-2)">30&nbsp;secondes</span></h1>
+        <p class="lead">Renseignez votre trajet et vos contraintes : obtenez immédiatement une <strong>fourchette de prix</strong>. Ensuite, validez pour recevoir un devis ferme par e‑mail.</p>
+        <div class="kpis">
+          <div class="card"><div class="val">≤ 30s</div><div class="tag">Estimation instantanée</div></div>
+          <div class="card"><div class="val">+98%</div><div class="tag">Réponses sous 15 min</div></div>
+          <div class="card"><div class="val">4.9/5</div><div class="tag">Satisfaction clients</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <form id="quoteForm">
+          <div class="row">
+            <div>
+              <label>Départ (ville ou code postal)</label>
+              <input id="from" placeholder="ex. 69400 Villefranche‑sur‑Saône" required />
+            </div>
+            <div>
+              <label>Destination (ville ou code postal)</label>
+              <input id="to" placeholder="ex. 69007 Lyon" required />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Distance estimée (km)</label>
+              <input id="km" type="number" inputmode="decimal" min="1" step="1" placeholder="ex. 32" required />
+              <div class="muted">Astuce : prenez la distance Google Maps aller simple.</div>
+            </div>
+            <div>
+              <label>Poids total (kg)</label>
+              <input id="kg" type="number" inputmode="decimal" min="1" step="1" placeholder="ex. 180" required />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Type de prestation</label>
+              <select id="service">
+                <option value="messagerie">Messagerie</option>
+                <option value="express" selected>Express</option>
+                <option value="affretement">Affrètement</option>
+              </select>
+            </div>
+            <div>
+              <label>Délai</label>
+              <select id="deadline">
+                <option value="48h">Sous 48h</option>
+                <option value="24h" selected>Sous 24h</option>
+                <option value="same">Journée / Express</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Contraintes</label>
+              <select id="constraints">
+                <option value="none" selected>Aucune</option>
+                <option value="fragile">Fragile</option>
+                <option value="adr">ADR / Matières dangereuses</option>
+                <option value="hayon">Hayon / Aide au chargement</option>
+              </select>
+            </div>
+            <div>
+              <label>Volume (m³) – optionnel</label>
+              <input id="m3" type="number" inputmode="decimal" min="0" step="0.1" placeholder="ex. 3.5" />
+            </div>
+          </div>
+
+          <div class="flex">
+            <button type="button" class="cta" onclick="estimate()">Calculer mon prix</button>
+            <a id="mapsLink" class="cta secondary" target="_blank" rel="noopener">Voir l’itinéraire</a>
+          </div>
+
+          <div id="result" style="margin-top:14px;display:none">
+            <div class="card" style="background:#0f1218;border-style:dashed">
+              <div class="range" id="range"></div>
+              <div class="muted" id="breakdown" style="margin-top:6px"></div>
+            </div>
+            <div class="flex" style="margin-top:10px">
+              <button type="button" class="cta" onclick="sendFirmQuote()">Demander un devis ferme</button>
+              <button type="button" class="cta secondary" onclick="copySummary()">Copier le récapitulatif</button>
+            </div>
+            <div class="disclaimer" style="margin-top:8px">Estimation hors taxes, indicatif. Tarifs susceptibles d’évoluer selon l’accessibilité, les temps d’attente et contraintes spécifiques.</div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer">© 2025 – Service disponible depuis Villefranche‑sur‑Saône et ses alentours.</div>
+  </div>
+
+  <script>
+    // —— Réglages tarifs (modifiez ici vos barèmes) ——
+    const RATES = {
+      base: { messagerie: 18, express: 25, affretement: 40 }, // €
+      perKm: { messagerie: 0.85, express: 1.05, affretement: 1.25 }, // €/km
+      urgency: { '48h': 1.00, '24h': 1.10, 'same': 1.25 },
+      constraints: { none: 1.00, fragile: 1.08, adr: 1.20, hayon: 1.12 },
+      weightTiers: [
+        { min: 0, factor: 1.00 },
+        { min: 200, factor: 1.10 },
+        { min: 500, factor: 1.18 },
+        { min: 1000, factor: 1.30 }
+      ],
+      fuelSurcharge: 0.06 // 6%
+    };
+
+    function tierFactor(kg){
+      let f = 1;
+      for(const t of RATES.weightTiers){ if(kg >= t.min) f = t.factor; }
+      return f;
+    }
+
+    function formatEUR(x){
+      return x.toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+    }
+
+    function estimate(){
+      const from = document.getElementById('from').value.trim();
+      const to = document.getElementById('to').value.trim();
+      const km = Math.max(0, parseFloat(document.getElementById('km').value || '0'));
+      const kg = Math.max(0, parseFloat(document.getElementById('kg').value || '0'));
+      const service = document.getElementById('service').value;
+      const deadline = document.getElementById('deadline').value;
+      const constraints = document.getElementById('constraints').value;
+      const m3 = parseFloat(document.getElementById('m3').value || '0');
+
+      // sécurité entrée
+      if(!from || !to || !km || !kg){ alert('Merci de remplir Départ, Destination, Distance et Poids.'); return; }
+
+      // Base + variable
+      let base = RATES.base[service];
+      let variable = km * RATES.perKm[service];
+
+      // Modulations
+      let weight = tierFactor(kg);
+      let urg = RATES.urgency[deadline];
+      let cons = RATES.constraints[constraints];
+      let volumeAdj = m3>10 ? 1.08 : 1.00; // léger supplément si très volumineux
+
+      let subtotal = (base + variable) * weight * urg * cons * volumeAdj;
+      let fuel = subtotal * RATES.fuelSurcharge;
+      let total = subtotal + fuel;
+
+      // Fourchette ±10%
+      const min = total * 0.9;
+      const max = total * 1.1;
+
+      // UI
+      const rangeEl = document.getElementById('range');
+      rangeEl.textContent = `Fourchette estimative : ${formatEUR(min)} – ${formatEUR(max)} HT`;
+
+      const bd = document.getElementById('breakdown');
+      bd.innerHTML = `Base ${formatEUR(base)} + ${km} km × ${RATES.perKm[service].toFixed(2)}€ = ${formatEUR(variable)} · Urgence ×${urg} · Poids ×${weight} · Contraintes ×${cons} · Carburant ${Math.round(RATES.fuelSurcharge*100)}%`;
+
+      // lien Maps rapide
+      const maps = document.getElementById('mapsLink');
+      const q = encodeURIComponent(`${from} to ${to}`);
+      maps.href = `https://www.google.com/maps/dir/?api=1&travelmode=driving&dir_action=navigate&destination=${encodeURIComponent(to)}&origin=${encodeURIComponent(from)}`;
+      maps.textContent = 'Voir l’itinéraire';
+
+      document.getElementById('result').style.display = 'block';
+    }
+
+    function buildSummary(){
+      const from = document.getElementById('from').value.trim();
+      const to = document.getElementById('to').value.trim();
+      const km = document.getElementById('km').value;
+      const kg = document.getElementById('kg').value;
+      const service = document.getElementById('service').value;
+      const deadline = document.getElementById('deadline').value;
+      const constraints = document.getElementById('constraints').value;
+      const rangeText = document.getElementById('range').textContent;
+
+      return `Demande de transport\nDe: ${from}\nVers: ${to}\nDistance: ${km} km\nPoids: ${kg} kg\nService: ${service}\nDélai: ${deadline}\nContraintes: ${constraints}\n${rangeText}\n`;
+    }
+
+    function sendFirmQuote(){
+      const body = encodeURIComponent(buildSummary()+"\nMerci de me confirmer un devis ferme.");
+      const subject = encodeURIComponent('Demande de devis ferme – Transport');
+      window.location.href = `mailto:mrclean.contactpro@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function copySummary(){
+      const txt = buildSummary();
+      navigator.clipboard.writeText(txt).then(()=>{
+        alert('Récapitulatif copié.');
+      });
+    }
+  </script>
+</body>
+</html>
